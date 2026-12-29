@@ -6,6 +6,8 @@ const ERNST = ['', '#2f2d32', '#d9d4d0'];
 // Zwischenüberschriften und Wegleiste, bisher nur für Essen und Ernährung
 const BEREICHE = { essen: ['Das große Bild', 'Was die Welt isst', 'Wie es entsteht', 'Was im Körper passiert', 'Was dahintersteckt'] };
 const WEGE = { essen: ['Feld', 'Verarbeitung', 'Körper', 'Welt'] };
+// Kurze Namen für die Kacheln der Startseite
+const KURZ = { essen: 'Essen', natur: 'Natur', alltag: 'Alltag', denken: 'Denken', kunst: 'Kunst' };
 const REIHE = ['w1','satt','gesetz','heizung','hormus','w2','pflanzen','solar','inflation','wlan','usa','uno','acker','rom','franz','klaer','links','koerper','impfung','w3','kanzler','gps','teller','evolution','kuehlen','ki','w4','wahl','herd','klima','finanz','akku','juli14','mona','wind','nato','ukraine','biogas','w5','schia','shoa','karlsruhe','taiwan','eauto','krieg2','kant','kuba','eu','glasfaser','teilung','k1','strom','k2','mauer','nahost','k3','schulden','k4','faust','k5'];
 const BA = n => `Foto: Bundesarchiv, Bild ${n} / CC-BY-SA 3.0, eingefärbt`;
 // [Alternativtext, Nachweis, Bildausschnitt]

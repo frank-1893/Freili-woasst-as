@@ -77,9 +77,12 @@ function heute() {
   <div class="reihe"><button class="go" data-happen="${h.id}">${S.done[h.id] ? 'Noch einmal' : 'Happen starten'}</button><button class="go linie" data-lesen="${h.id}">Lesen, ${minuten(h)} Min.</button></div>
   ${n ? `<button class="ueben" data-ueben><span><b>Kurz auffrischen</b><span>Fragen aus früheren Happen</span></span><i>${Math.min(n, 5)}</i></button>` : ''}
   <div class="tk"><h2>Themen</h2><span>${z} von ${HAPPEN.length} geschafft</span></div></div><div class="themen">${Object.keys(THEMEN).map(themenblock).join('')}</div></div>`;
+  luecke();
 }
 const AUF = new Set();
-const themenblock = t => { const l = HAPPEN.filter(h => h.thema === t); return `<details class="th" style="${fv(t)}" ${AUF.has(t) ? 'open' : ''} data-t="${t}"><summary><h3>${THEMEN[t][0]}</h3><span>${l.filter(h => S.done[h.id]).length} von ${l.length}</span></summary>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}</details>`; };
+// Bei ungerader Zahl geschlossener Kacheln wird die letzte breit, damit kein Loch bleibt
+const luecke = () => { const z = [...app.querySelectorAll('.th:not([open])')]; app.querySelectorAll('.th.breit').forEach(x => x.classList.remove('breit')); if (z.length % 2) z[z.length - 1].classList.add('breit'); };
+const themenblock = t => { const l = HAPPEN.filter(h => h.thema === t); return `<details class="th" style="${fv(t)}" ${AUF.has(t) ? 'open' : ''} data-t="${t}"><summary>${ZEICHEN[t]}<h3>${KURZ[t] || THEMEN[t][0]}</h3><span>${l.filter(h => S.done[h.id]).length} von ${l.length}</span><i style="--w:${l.filter(h => S.done[h.id]).length / l.length * 100}%"></i></summary>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}</details>`; };
 const fragenVon = h => h.fragen.map((f, i) => ({ f, k: `${h.id}:${i}` }));
 function happen() {
   const h = H[V.id], N = h.seiten.length, F = fragenVon(h), alle = N + F.length + 1, i = V.i; farben(h.thema, h.ernst);
@@ -136,7 +139,7 @@ document.addEventListener('click', e => {
   if ('weiter' in d) { V.i++; V.st = null; return zeig(true); }
   if (d.antw) { const i = +d.antw; if (V.art === 'ueben') { V.st.wahl = i; const ok = V.st.o[i][1]; V.gut += ok; gewertet(V.liste[V.i], ok); } else { const st = V.st[V.i], k = `${V.id}:${V.i - H[V.id].seiten.length}`; st.wahl = i; gewertet(k, st.o[i][1]); } zeig(); app.querySelector('[role=status]')?.scrollIntoView({ block: 'nearest' }); }
 });
-app.addEventListener('toggle', e => { const x = e.target; if (x.dataset.t) AUF[x.open ? 'add' : 'delete'](x.dataset.t); }, true);
+app.addEventListener('toggle', e => { const x = e.target; if (x.dataset.t) { AUF[x.open ? 'add' : 'delete'](x.dataset.t); luecke(); } }, true);
 addEventListener('keydown', e => { if (dlg.open) return; if (e.key === 'ArrowRight') schritt(1); if (e.key === 'ArrowLeft') schritt(-1); if (e.key === 'Escape' && V.art === 'lesen') geh(V.von || { art: 'heute' }); });
 // Wer die App nach einer Pause wieder öffnet, ohne dass sie neu lädt, sieht auch einen neuen Happen
 let weg = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) weg = Date.now(); else if (weg && Date.now() - weg > 6e5 && V.art === 'heute' && !dlg.open) geh({ art: 'heute' }); });
