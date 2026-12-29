@@ -67,7 +67,12 @@ function frageHtml(f, st, kopf, ernst) {
 let V = { art: 'heute' };
 const zeigen = { heute, happen, lesen, ueben };
 function zeig(neu) { zeigen[V.art](); if (!neu) app.querySelector('.neu')?.classList.remove('neu'); if (neu) { scrollTo(0, 0); app.querySelector('h1,h2')?.focus({ preventScroll: true }); } }
-const geh = v => { V = v; zeig(true); };
+const geh = v => {
+  if (v.art !== 'heute' || !HIER) { V = v; return zeig(true); }
+  // Aus der Themenliste gekommen: genau dorthin zurück, mit demselben Happen oben
+  const z = HIER; HIER = null; V = { art: 'heute', id: z.id }; zeig(); const b = app.querySelector(`.fach [data-happen="${z.von}"]`);
+  if (b) { scrollTo({ top: scrollY + b.getBoundingClientRect().top - z.top, behavior: 'instant' }); b.focus({ preventScroll: true }); }
+};
 
 function heute() {
   const heuteFertig = Object.values(S.done).some(t => new Date(t).toDateString() === new Date().toDateString());
@@ -76,13 +81,23 @@ function heute() {
   <p class="meta">${heuteFertig ? 'Heute schon geschafft. Lust auf mehr? ' : ''}${meta(h)}</p><h1 tabindex="-1">${h.titel}</h1><p class="kurz">${h.kurz}</p>
   <div class="reihe"><button class="go" data-happen="${h.id}">${S.done[h.id] ? 'Noch einmal' : 'Happen starten'}</button><button class="go linie" data-lesen="${h.id}">Lesen, ${minuten(h)} Min.</button></div>
   ${n ? `<button class="ueben" data-ueben><span><b>Kurz auffrischen</b><span>Fragen aus früheren Happen</span></span><i>${Math.min(n, 5)}</i></button>` : ''}
-  <div class="tk"><h2>Themen</h2><span>${z} von ${HAPPEN.length} geschafft</span></div></div><div class="themen">${Object.keys(THEMEN).map(themenblock).join('')}</div></div>`;
-  luecke();
+  <div class="tk"><h2>Themen</h2><span>${z} von ${HAPPEN.length} geschafft</span></div></div><div class="themen">${themen()}</div></div>`;
 }
-const AUF = new Set();
-// Bei ungerader Zahl geschlossener Kacheln wird die letzte breit, damit kein Loch bleibt
-const luecke = () => { const z = [...app.querySelectorAll('.th:not([open])')]; app.querySelectorAll('.th.breit').forEach(x => x.classList.remove('breit')); if (z.length % 2) z[z.length - 1].classList.add('breit'); };
-const themenblock = t => { const l = HAPPEN.filter(h => h.thema === t); return `<details class="th" style="${fv(t)}" ${AUF.has(t) ? 'open' : ''} data-t="${t}"><summary>${ZEICHEN[t]}<h3>${KURZ[t] || THEMEN[t][0]}</h3><span>${l.filter(h => S.done[h.id]).length} von ${l.length}</span><i style="--w:${l.filter(h => S.done[h.id]).length / l.length * 100}%"></i></summary>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}</details>`; };
+// Themen: Jede Kachel behält ihren Platz, die Liste öffnet sich unter ihrer Reihe. Es ist immer nur ein Thema offen.
+let OFFEN = null, HIER = null;
+const name = t => KURZ[t] || THEMEN[t][0];
+const kachel = t => { const l = HAPPEN.filter(h => h.thema === t), n = l.filter(h => S.done[h.id]).length; return `<h3 class="th"><button style="${fv(t)}" data-t="${t}" aria-expanded="${OFFEN === t}" aria-controls="fach-${t}">${ZEICHEN[t]}<b>${name(t)}</b><span>${n} von ${l.length}</span><i style="--w:${n / l.length * 100}%"></i></button></h3>`; };
+const fach = t => { const l = HAPPEN.filter(h => h.thema === t); return `<div class="fach" id="fach-${t}" style="${fv(t)}" ${OFFEN === t ? '' : 'hidden'}>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}<button class="zuklappen" data-t="${t}">${name(t)} schließen</button></div>`; };
+const themen = () => { const a = Object.keys(THEMEN), o = []; for (let i = 0; i < a.length; i += 2) { const p = a.slice(i, i + 2); o.push(...p.map(kachel), ...p.map(fach)); } return o.join(''); };
+function klappen(t) {
+  const k = app.querySelector(`.th [data-t="${t}"]`), vorher = k.getBoundingClientRect().top; OFFEN = OFFEN === t ? null : t;
+  app.querySelectorAll('.th button').forEach(b => { const an = b.dataset.t === OFFEN; b.setAttribute('aria-expanded', an); document.getElementById('fach-' + b.dataset.t).hidden = !an; });
+  // Schließt sich darüber ein anderes Thema, bleibt die angetippte Kachel trotzdem unter dem Finger
+  scrollBy({ top: k.getBoundingClientRect().top - vorher, behavior: 'instant' }); const q = k.getBoundingClientRect();
+  const sanft = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
+  if (OFFEN) { const fehlt = Math.min(q.top - 12, 330 - (innerHeight - q.bottom)); if (fehlt > 0) scrollBy({ top: fehlt, behavior: sanft }); }
+  else if (q.top < 0) { scrollBy({ top: q.top - 12, behavior: 'instant' }); k.focus({ preventScroll: true }); }
+}
 const fragenVon = h => h.fragen.map((f, i) => ({ f, k: `${h.id}:${i}` }));
 function happen() {
   const h = H[V.id], N = h.seiten.length, F = fragenVon(h), alle = N + F.length + 1, i = V.i; farben(h.thema, h.ernst);
@@ -130,6 +145,7 @@ function schritt(d) {
 document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close(); const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
   if ('dzu' in d) return dlg.close(); if (d.wort) return wort(d.wort); if (dlg.open) dlg.close();
+  if (d.t) return klappen(d.t); if (V.art === 'heute') HIER = b.closest('.fach') ? { id: V.id, von: d.happen, top: b.getBoundingClientRect().top } : null;
   if (d.geh) return geh({ art: d.geh }); if (d.happen) return geh({ art: 'happen', id: d.happen, i: 0 });
   if (d.lesen) return geh({ art: 'lesen', id: d.lesen, von: V }); if (d.schritt) return schritt(+d.schritt);
   if ('zu' in d) return b.closest('.fuss') && V.von?.art !== 'happen' && V.von?.art !== 'ueben' ? geh({ art: 'happen', id: V.id, i: 0 }) : geh(V.von || { art: 'heute' });
@@ -139,7 +155,6 @@ document.addEventListener('click', e => {
   if ('weiter' in d) { V.i++; V.st = null; return zeig(true); }
   if (d.antw) { const i = +d.antw; if (V.art === 'ueben') { V.st.wahl = i; const ok = V.st.o[i][1]; V.gut += ok; gewertet(V.liste[V.i], ok); } else { const st = V.st[V.i], k = `${V.id}:${V.i - H[V.id].seiten.length}`; st.wahl = i; gewertet(k, st.o[i][1]); } zeig(); app.querySelector('[role=status]')?.scrollIntoView({ block: 'nearest' }); }
 });
-app.addEventListener('toggle', e => { const x = e.target; if (x.dataset.t) { AUF[x.open ? 'add' : 'delete'](x.dataset.t); luecke(); } }, true);
 addEventListener('keydown', e => { if (dlg.open) return; if (e.key === 'ArrowRight') schritt(1); if (e.key === 'ArrowLeft') schritt(-1); if (e.key === 'Escape' && V.art === 'lesen') geh(V.von || { art: 'heute' }); });
 // Wer die App nach einer Pause wieder öffnet, ohne dass sie neu lädt, sieht auch einen neuen Happen
 let weg = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) weg = Date.now(); else if (weg && Date.now() - weg > 6e5 && V.art === 'heute' && !dlg.open) geh({ art: 'heute' }); });
