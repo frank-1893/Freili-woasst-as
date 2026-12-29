@@ -25,7 +25,17 @@ const STUFEN = [1, 2, 7, 21, 60];
 const tag = (plus = 0) => { const d = new Date(); d.setDate(d.getDate() + plus); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const faellig = () => Object.keys(S.fragen).filter(k => S.fragen[k].d <= tag() && H[k.split(':')[0]]).sort((a, b) => S.fragen[a].d < S.fragen[b].d ? -1 : 1);
 function gewertet(k, ok) { const st = ok ? Math.min((S.fragen[k]?.s ?? 0) + 1, 4) : 0; S.fragen[k] = { s: st, d: tag(STUFEN[st]), t: Date.now() }; sichern(); }
-const naechster = (nicht) => REIHE.find(i => !S.done[i] && i !== nicht);
+// Oben steht jedes Mal ein anderer Happen: zufällig aus den ungelesenen, ohne Wiederholung, bis alle einmal dran waren.
+// Folgen einer Serie und die Überblicke zum Essen bleiben in ihrer Reihenfolge.
+const GEZEIGT = 'freili-gezeigt';
+const dran = i => { const h = H[i]; return h.serie ? !HAPPEN.some(x => x.serie?.[0] === h.serie[0] && x.serie[1] < h.serie[1] && !S.done[x.id]) : !h.bereich || !!S.done.satt; };
+function wahl() {
+  let g = []; try { g = JSON.parse(localStorage.getItem(GEZEIGT)) || []; } catch {} if (!Array.isArray(g)) g = [];
+  const offen = REIHE.filter(i => !S.done[i] && dran(i)), topf = offen.length ? offen : REIHE, letzter = g[g.length - 1];
+  let frei = topf.filter(i => !g.includes(i)); if (!frei.length) { g = []; frei = topf.filter(i => i !== letzter); } if (!frei.length) frei = topf;
+  const id = frei[Math.floor(Math.random() * frei.length)]; try { localStorage.setItem(GEZEIGT, JSON.stringify([...g, id])); } catch {}
+  return id;
+}
 // ---------- Bausteine ----------
 const bildOk = k => BILDER[k] && !BILDER[k].fehlt;
 const foto = k => `<div class="foto${k === 'mona' ? ' echt' : ''}"><img src="img/${k}.jpg" alt="${esc(BILDER[k][0])}" style="object-position:${BILDER[k][2]}"></div>`;
@@ -61,7 +71,7 @@ const geh = v => { V = v; zeig(true); };
 
 function heute() {
   const heuteFertig = Object.values(S.done).some(t => new Date(t).toDateString() === new Date().toDateString());
-  const id = V.id || naechster(), h = H[id || REIHE[0]], n = faellig().length, z = Object.keys(S.done).filter(i => H[i]).length; farben(h.thema, h.ernst);
+  if (!V.id || S.done[V.id] && REIHE.some(i => !S.done[i])) V.id = wahl(); const h = H[V.id], n = faellig().length, z = Object.keys(S.done).filter(i => H[i]).length; farben(h.thema, h.ernst);
   app.innerHTML = `<div class="start"><header class="marke rand">${LOGO}<b>Freili woaßt as!</b><button data-anderer="${h.id}">Anderer Happen</button></header>${motiv(h).replace('class="foto"', `class="foto ${h.bild && bildOk(h.bild) ? 'kreis' : ''}"`)}<div class="rand">${motivNw(h)}
   <p class="meta">${heuteFertig ? 'Heute schon geschafft. Lust auf mehr? ' : ''}${meta(h)}</p><h1 tabindex="-1">${h.titel}</h1><p class="kurz">${h.kurz}</p>
   <div class="reihe"><button class="go" data-happen="${h.id}">${S.done[h.id] ? 'Noch einmal' : 'Happen starten'}</button><button class="go linie" data-lesen="${h.id}">Lesen, ${minuten(h)} Min.</button></div>
@@ -121,13 +131,15 @@ document.addEventListener('click', e => {
   if (d.lesen) return geh({ art: 'lesen', id: d.lesen, von: V }); if (d.schritt) return schritt(+d.schritt);
   if ('zu' in d) return b.closest('.fuss') && V.von?.art !== 'happen' && V.von?.art !== 'ueben' ? geh({ art: 'happen', id: V.id, i: 0 }) : geh(V.von || { art: 'heute' });
   if ('gr' in d) { S.gr = { 1: 1.15, 1.15: 1.3 }[S.gr] || 1; document.documentElement.style.setProperty('--gr', S.gr); fortschritt(); return sichern(); }
-  if (d.anderer) { const l = REIHE.filter(i => !S.done[i]), r = l.length > 1 ? l : REIHE; return geh({ art: 'heute', id: r[(r.indexOf(d.anderer) + 1) % r.length] }); }
+  if (d.anderer) return geh({ art: 'heute' });
   if ('ueben' in d) return geh({ art: 'ueben', liste: faellig().slice(0, 5), i: 0, gut: 0 });
   if ('weiter' in d) { V.i++; V.st = null; return zeig(true); }
   if (d.antw) { const i = +d.antw; if (V.art === 'ueben') { V.st.wahl = i; const ok = V.st.o[i][1]; V.gut += ok; gewertet(V.liste[V.i], ok); } else { const st = V.st[V.i], k = `${V.id}:${V.i - H[V.id].seiten.length}`; st.wahl = i; gewertet(k, st.o[i][1]); } zeig(); app.querySelector('[role=status]')?.scrollIntoView({ block: 'nearest' }); }
 });
 app.addEventListener('toggle', e => { const x = e.target; if (x.dataset.t) AUF[x.open ? 'add' : 'delete'](x.dataset.t); }, true);
 addEventListener('keydown', e => { if (dlg.open) return; if (e.key === 'ArrowRight') schritt(1); if (e.key === 'ArrowLeft') schritt(-1); if (e.key === 'Escape' && V.art === 'lesen') geh(V.von || { art: 'heute' }); });
+// Wer die App nach einer Pause wieder öffnet, ohne dass sie neu lädt, sieht auch einen neuen Happen
+let weg = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) weg = Date.now(); else if (weg && Date.now() - weg > 6e5 && V.art === 'heute' && !dlg.open) geh({ art: 'heute' }); });
 let tx = 0, ty = 0; addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', e => { const x = e.changedTouches[0].clientX - tx, y = e.changedTouches[0].clientY - ty; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y) && tx > 24) schritt(x < 0 ? 1 : -1); }, { passive: true });
 // Nach einer neuen Version dort weitermachen, wo man war
