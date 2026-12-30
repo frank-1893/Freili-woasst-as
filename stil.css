@@ -102,3 +102,8 @@ dialog{border:0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));width
 .zuklappen{display:block;margin:12px 24px 0;padding:0 22px;min-height:48px;border-radius:24px;background:#ffffff2e;color:#fff;font-weight:700;font-size:16px}
 @media(max-width:374px){.th button{padding-inline:12px}.th b{font-size:19px}.th span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.th button::after{transition:none}}
+
+.lock{display:block;width:100%;margin-top:26px;padding:20px;border-radius:20px;background:#fff;color:#1b1a1c;text-align:left}
+.lock b{display:block;font-size:22px;line-height:1.15}.lock span{display:block;margin-top:8px;font-size:17px;line-height:1.4}
+.lock em{display:inline-block;margin-top:14px;font-style:normal;font-weight:600;font-size:16px;border-bottom:2px solid}
+.text .graf+p{margin-top:32px}
