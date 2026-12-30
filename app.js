@@ -162,7 +162,7 @@ let weg = 0; document.addEventListener('visibilitychange', () => { if (document.
 let tx = 0, ty = 0; addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', e => { const x = e.changedTouches[0].clientX - tx, y = e.changedTouches[0].clientY - ty; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y) && tx > 24) schritt(x < 0 ? 1 : -1); }, { passive: true });
 // Nach einer neuen Version dort weitermachen, wo man war
-const start = d => { if (d?.V && zeigen[d.V.art] && (!d.V.id || H[d.V.id])) V = d.V; zeig(); };
+const start = d => { if (d?.V && zeigen[d.V.art] && (!d.V.id || H[d.V.id])) V = d.V; zeig(); if (V.art === 'heute' && !d?.V && !H[V.id].ernst) vorspann(H[V.id].thema); };
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ V }));
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }
