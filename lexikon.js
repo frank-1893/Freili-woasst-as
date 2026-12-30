@@ -215,5 +215,20 @@ const LEXIKON = {
 'Spannungsfall':'Eine Vorstufe zum Verteidigungsfall. Der Bundestag muss ihn mit Zweidrittelmehrheit feststellen.',
 'Musterung':'Ärztliche Untersuchung, ob jemand für den Wehrdienst geeignet ist.',
 'Sozialistengesetz':'Von 1878 bis 1890 waren sozialdemokratische Vereine, Versammlungen und Schriften im Deutschen Reich verboten.',
-'Kulturkampf':'Der Machtkampf zwischen Bismarcks Staat und der katholischen Kirche, vor allem in den 1870er-Jahren.'
+'Kulturkampf':'Der Machtkampf zwischen Bismarcks Staat und der katholischen Kirche, vor allem in den 1870er-Jahren.',
+'Sowjets':'Russisch für Räte: von Arbeitern und Soldaten gewählte Vertretungen. Nach ihnen wurde später die Sowjetunion benannt.',
+'Bolschewiki':'Die radikale Gruppe der russischen Sozialisten unter Lenin. Aus ihr wurde die Kommunistische Partei der Sowjetunion.',
+'Gleichschaltung':'So nannten die Nationalsozialisten die Unterwerfung von Ländern, Verbänden, Medien und Vereinen unter die Linie der NSDAP.',
+'Gestapo':'Geheime Staatspolizei des NS-Regimes. Sie verfolgte Gegner ohne Kontrolle durch Gerichte und war stark auf Anzeigen aus der Bevölkerung angewiesen.',
+'Manhattan-Projekt':'Deckname für das geheime Programm, mit dem die USA im Zweiten Weltkrieg die Atombombe bauten.',
+'Lichtjahr':'Die Strecke, die Licht in einem Jahr zurücklegt: rund 9,5 Billionen Kilometer. Also ein Längenmaß, kein Zeitmaß.',
+'Galaxie':'Eine riesige Ansammlung von Sternen, Gas und Staub, die durch ihre Schwerkraft zusammenhält. Unsere heißt Milchstraße.',
+'Kernfusion':'Leichte Atomkerne verschmelzen zu schwereren. Dabei wird Energie frei. So leuchten Sterne.',
+'Supernova':'Die Explosion eines Sterns am Ende seines Lebens. Sie kann für Wochen so hell sein wie eine ganze Galaxie.',
+'Ereignishorizont':'Die Grenze um ein Schwarzes Loch, hinter der nichts mehr entkommen kann, auch kein Licht.',
+'Urknall':'Der heiße, dichte Anfangszustand des Universums vor rund 13,8 Milliarden Jahren, von dem aus es sich ausdehnt.',
+'Hintergrundstrahlung':'Schwache Mikrowellen aus allen Richtungen des Himmels, ein Nachleuchten aus der Zeit rund 380.000 Jahre nach dem Urknall.',
+'Exoplanet':'Ein Planet außerhalb unseres Sonnensystems, der meist um einen anderen Stern kreist.',
+'Fermi-Paradoxon':'Der Widerspruch zwischen der riesigen Zahl möglicher Welten und dem Fehlen jeder Spur von anderen Zivilisationen.',
+'Zwergplanet':'Ein runder Himmelskörper, der um die Sonne kreist, seine Bahn aber nicht von anderen Brocken freigeräumt hat. Beispiel: Pluto.'
 };

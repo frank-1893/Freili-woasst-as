@@ -108,3 +108,5 @@ dialog{border:0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));width
 .lock b{display:block;font-size:22px;line-height:1.15}.lock span{display:block;margin-top:8px;font-size:17px;line-height:1.4}
 .lock em{display:inline-block;margin-top:14px;font-style:normal;font-weight:600;font-size:16px;border-bottom:2px solid}
 .text .graf+p{margin-top:32px}
+
+.epo{margin:0;padding:26px 24px 10px;font-size:26px;line-height:1.1;font-weight:800;color:var(--s);border-top:3px solid var(--s)}.fach .epo:first-child{border-top:0;padding-top:12px}.epo+.ber{border-top:0;padding-top:4px}.epo+.hl button{border-top:0}

@@ -1,15 +1,16 @@
 const THEMEN = {
  aktuell:['Aktuelle Themen','#00708f','#ffe14d'],
  geschichte:['Geschichte','#cf2c17','#f3b8c6'], politik:['Politik','#1f3fd6','#c3d0ff'], welt:['Weltlage','#0b4f6c','#f2b134'], wirtschaft:['Wirtschaft','#5a1846','#ffb38a'],
- essen:['Essen und Ernährung','#8a3d00','#ffd97a'], natur:['Natur und Medizin','#0f6146','#c4ecab'], technik:['Technik','#123b3f','#e2f04c'], alltag:['Alltagstechnik','#2c3a4a','#ff9d5c'], denken:['Denken und Glauben','#4b2a8c','#e3c8f7'], kunst:['Kunst und Literatur','#a80f56','#ffd24a'] };
+ essen:['Essen und Ernährung','#8a3d00','#ffd97a'], natur:['Natur und Medizin','#0f6146','#c4ecab'], technik:['Technik','#123b3f','#e2f04c'], alltag:['Alltagstechnik','#2c3a4a','#ff9d5c'], denken:['Denken und Glauben','#4b2a8c','#e3c8f7'], kunst:['Kunst und Literatur','#a80f56','#ffd24a'], all:['Planeten und Universum','#1c1f5e','#ffcf5c'] };
 // Ruhige Farben für Themen, zu denen Plakatfarben und Dialekt nicht passen
 const ERNST = ['', '#2f2d32', '#d9d4d0'];
 // Zwischenüberschriften und Wegleiste, bisher nur für Essen und Ernährung
-const BEREICHE = { aktuell: ['Weltpolitik', 'Deutschland'], essen: ['Das große Bild', 'Was die Welt isst', 'Wie es entsteht', 'Was im Körper passiert', 'Was dahintersteckt'] };
+// Beginnt ein Name mit #, steht davor eine große Überschrift: '#Epoche|Abschnitt'
+const BEREICHE = { all: ['Das große Bild', 'Planeten', 'Sterne und Schwarze Löcher', 'Ursprung und Leben'], geschichte: ['#20. Jahrhundert|Überblick', 'Erster Weltkrieg und Umbruch', 'Weimarer Republik', 'NS-Zeit und Zweiter Weltkrieg', 'Deutschland nach 1945', 'Kalter Krieg', '#19. Jahrhundert|', '#Davor|'], aktuell: ['Weltpolitik', 'Deutschland'], essen: ['Das große Bild', 'Was die Welt isst', 'Wie es entsteht', 'Was im Körper passiert', 'Was dahintersteckt'] };
 const WEGE = { essen: ['Feld', 'Verarbeitung', 'Körper', 'Welt'] };
 // Kurze Namen für die Kacheln der Startseite
 const KURZ = { essen: 'Essen', natur: 'Natur', alltag: 'Alltag', denken: 'Denken', kunst: 'Kunst' };
-const REIHE = ['w1','kuba26','satt','rente','bismarck','gesetz','heizung','magdeburg','hormus','w2','pflanzen','solar','inflation','haushalt','wlan','iran26','usa','wehrdienst','uno','acker','rom','franz','klaer','links','koerper','impfung','w3','kanzler','gps','teller','evolution','kuehlen','ki','w4','wahl','herd','klima','finanz','akku','juli14','mona','wind','nato','ukraine','biogas','w5','schia','shoa','karlsruhe','taiwan','eauto','krieg2','kant','kuba','eu','glasfaser','teilung','k1','strom','k2','mauer','nahost','k3','schulden','k4','faust','k5'];
+const REIHE = ['w1','kuba26','satt','weltall','jahr20','rente','bismarck','gesetz','rund','heizung','magdeburg','hormus','w2','pflanzen','solar','sterne','inflation','ww1','haushalt','wlan','iran26','usa','loch','wehrdienst','uno','acker','rom','franz','klaer','links','lenin','koerper','impfung','urknall','w3','kanzler','gps','teller','evolution','kuehlen','ki','w4','wahl','herd','klima','allein','diktatur','finanz','akku','juli14','mona','wind','nato','ukraine','biogas','w5','schia','shoa','karlsruhe','widerstand','taiwan','eauto','krieg2','kant','kuba','eu','hiroshima','glasfaser','teilung','k1','strom','k2','mauer','nahost','k3','schulden','k4','faust','k5'];
 const BA = n => `Foto: Bundesarchiv, Bild ${n} / CC-BY-SA 3.0, eingefärbt`;
 // [Alternativtext, Nachweis, Bildausschnitt]
 const BILDER = {

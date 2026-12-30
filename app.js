@@ -26,9 +26,9 @@ const tag = (plus = 0) => { const d = new Date(); d.setDate(d.getDate() + plus);
 const faellig = () => Object.keys(S.fragen).filter(k => S.fragen[k].d <= tag() && H[k.split(':')[0]]).sort((a, b) => S.fragen[a].d < S.fragen[b].d ? -1 : 1);
 function gewertet(k, ok) { const st = ok ? Math.min((S.fragen[k]?.s ?? 0) + 1, 4) : 0; S.fragen[k] = { s: st, d: tag(STUFEN[st]), t: Date.now() }; sichern(); }
 // Oben steht jedes Mal ein anderer Happen: zufällig aus den ungelesenen, ohne Wiederholung, bis alle einmal dran waren.
-// Folgen einer Serie und die Überblicke zum Essen bleiben in ihrer Reihenfolge.
+// Folgen einer Serie und die Überblicke zu Essen und Universum bleiben in ihrer Reihenfolge.
 const GEZEIGT = 'freili-gezeigt';
-const dran = i => { const h = H[i]; return h.serie ? !HAPPEN.some(x => x.serie?.[0] === h.serie[0] && x.serie[1] < h.serie[1] && !S.done[x.id]) : h.thema !== 'essen' || !h.bereich || !!S.done.satt; };
+const dran = i => { const h = H[i]; return h.serie ? !HAPPEN.some(x => x.serie?.[0] === h.serie[0] && x.serie[1] < h.serie[1] && !S.done[x.id]) : !h.bereich || (h.thema !== 'essen' || !!S.done.satt) && (h.thema !== 'all' || !!S.done.weltall || h.id === 'rund'); };
 function wahl() {
   let g = []; try { g = JSON.parse(localStorage.getItem(GEZEIGT)) || []; } catch {} if (!Array.isArray(g)) g = [];
   const offen = REIHE.filter(i => !S.done[i] && dran(i)), topf = offen.length ? offen : REIHE, letzter = g[g.length - 1];
@@ -86,8 +86,9 @@ function heute() {
 // Themen: Jede Kachel behält ihren Platz, die Liste öffnet sich unter ihrer Reihe. Es ist immer nur ein Thema offen.
 let OFFEN = null, HIER = null;
 const name = t => KURZ[t] || THEMEN[t][0];
-const kachel = t => { const l = HAPPEN.filter(h => h.thema === t), n = l.filter(h => S.done[h.id]).length; return `<h3 class="th${t === 'aktuell' ? ' breit' : ''}"><button style="${fv(t)}" data-t="${t}" aria-expanded="${OFFEN === t}" aria-controls="fach-${t}">${ZEICHEN[t]}<b>${name(t)}</b><span>${n} von ${l.length}</span><i style="--w:${n / l.length * 100}%"></i></button></h3>`; };
-const fach = t => { const l = HAPPEN.filter(h => h.thema === t); return `<div class="fach" id="fach-${t}" style="${fv(t)}" ${OFFEN === t ? '' : 'hidden'}>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}<button class="zuklappen" data-t="${t}">${name(t)} schließen</button></div>`; };
+const kachel = t => { const l = HAPPEN.filter(h => h.thema === t), n = l.filter(h => S.done[h.id]).length; return `<h3 class="th${t === 'aktuell' || t === 'all' ? ' breit' : ''}"><button style="${fv(t)}" data-t="${t}" aria-expanded="${OFFEN === t}" aria-controls="fach-${t}">${ZEICHEN[t]}<b>${name(t)}</b><span>${n} von ${l.length}</span><i style="--w:${n / l.length * 100}%"></i></button></h3>`; };
+const ueber = n => { const [, e, r] = n.match(/^(?:#(.*?)\|)?(.*)$/); return (e ? `<h4 class="epo">${e}</h4>` : '') + (r ? (e ? `<h5 class="ber">${r}</h5>` : `<h${n && BEREICHE.geschichte.includes(n) ? 5 : 4} class="ber">${r}</h${BEREICHE.geschichte.includes(n) ? 5 : 4}>`) : ''); };
+const fach = t => { const l = HAPPEN.filter(h => h.thema === t); return `<div class="fach" id="fach-${t}" style="${fv(t)}" ${OFFEN === t ? '' : 'hidden'}>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${ueber(n)}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}<button class="zuklappen" data-t="${t}">${name(t)} schließen</button></div>`; };
 const themen = () => { const [neu, ...a] = Object.keys(THEMEN), o = [kachel(neu), fach(neu)]; for (let i = 0; i < a.length; i += 2) { const p = a.slice(i, i + 2); o.push(...p.map(kachel), ...p.map(fach)); } return o.join(''); };
 function klappen(t) {
   const k = app.querySelector(`.th [data-t="${t}"]`), vorher = k.getBoundingClientRect().top; OFFEN = OFFEN === t ? null : t;
