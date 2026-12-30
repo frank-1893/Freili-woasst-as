@@ -1,7 +1,7 @@
 // Plakatmotive ohne Foto. Farben: --m Hauptfarbe, --s Zweitfarbe, --k Schwarz
 const P = (i, l) => `<svg viewBox="0 0 390 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l}"><rect width="390" height="400" fill="var(--s)"/>${i}</svg>`;
 const m='fill="var(--m)"',s='fill="var(--s)"',k='fill="#1b1a1c"',w='fill="#fff"';
-const LOGO = `<svg class="logo" aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1f3fd6"/><mask id="logo-biss"><path d="M0 0h100v100H0z" fill="#fff"/><circle cx="93" cy="24" r="13"/><circle cx="78" cy="20" r="7.5"/><circle cx="79" cy="33" r="8"/><circle cx="90" cy="41" r="8"/></mask><g mask="url(#logo-biss)"><path d="M5 20H95V82H5z" fill="#cf2c17"/><path d="M10 15H44a6 6 0 0 1 6 6V77H10z" fill="#fff"/><path d="M90 15H56a6 6 0 0 0-6 6V77H90z" fill="#fff"/><path d="M50 21V77" stroke="#1b1a1c" stroke-width="4"/><path d="M17 31H42M17 46H42M17 61H34M58 31H70M58 46H83M58 61H83" stroke="#1b1a1c" stroke-width="6"/></g><path d="M56 77h9v20l-4.500-4.500L56 97z" fill="#ffd24a"/></svg>`;
+const LOGO = `<svg class="logo" aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#cf2c17"/><g transform="translate(0 3) scale(.92)"><path d="M34 12H66L60 60H40z" fill="#f3b8c6"/><circle cx="50" cy="77" r="13" fill="#7c1a0e"/><circle cx="62" cy="73" r="13" fill="#ffd24a"/></g></svg>`;
 // Zeichen der Themen aus denselben Grundformen wie das Logo
 const ZEICHEN = Object.fromEntries([f=>`<circle cx="26" cy="74" r="14" fill="${f}"/><path d="M12 40a48 48 0 0 1 48 48M12 14a74 74 0 0 1 74 74" fill="none" stroke="${f}" stroke-width="12"/>`,
 f=>`<path d="M12 100V50a38 38 0 0 1 76 0v50H66V50a16 16 0 0 0-32 0v50z" fill="${f}"/>`,
