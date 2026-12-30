@@ -200,5 +200,20 @@ const LEXIKON = {
 'Ballaststoffe':'Unverdauliche Pflanzenfasern. Sie sättigen, bremsen den Blutzucker und ernähren Darmbakterien.',
 'Beobachtungsstudie':'Studie, die Menschen beobachtet, ohne einzugreifen. Sie zeigt Zusammenhänge, aber nicht sicher die Ursache.',
 'Monopolkommission':'Unabhängiges Gremium, das die Bundesregierung in Fragen des Wettbewerbs berät.',
-'Nutri-Score':'Farbskala von A bis E auf Verpackungen. Sie bewertet den Nährwert im Vergleich zu ähnlichen Produkten.'
+'Nutri-Score':'Farbskala von A bis E auf Verpackungen. Sie bewertet den Nährwert im Vergleich zu ähnlichen Produkten.',
+'Embargo':'Verbot, mit einem Land Handel zu treiben. Es soll Druck ausüben, ohne Krieg zu führen.',
+'Charta der Vereinten Nationen':'Der Gründungsvertrag der UNO von 1945. Er verbietet Staaten, andere mit Gewalt anzugreifen.',
+'angereichertes Uran':'Uran, bei dem der spaltbare Anteil erhöht wurde. Natürliches Uran enthält davon nur 0,7 Prozent.',
+'Ministerpräsident':'Der Regierungschef eines Bundeslandes. In Berlin, Hamburg und Bremen heißt er Bürgermeister.',
+'Minderheitsregierung':'Eine Regierung, deren Parteien im Parlament keine Mehrheit haben. Sie muss sich für jede Abstimmung Partner suchen.',
+'Föderalismus':'Aufteilung der staatlichen Macht zwischen dem Bund und den Ländern.',
+'Umlageverfahren':'Die Beiträge der Beschäftigten werden sofort als Rente an die heutigen Rentner ausgezahlt.',
+'Babyboomer':'Die besonders großen Jahrgänge der Nachkriegszeit, in Deutschland etwa 1955 bis 1969.',
+'Rentenniveau':'Verhältnis zwischen einer Rente nach 45 Jahren mit Durchschnittslohn und dem aktuellen Durchschnittslohn. Es sagt nicht, wie viel Prozent du von deinem letzten Gehalt bekommst.',
+'Bundesrechnungshof':'Unabhängige Behörde, die prüft, ob der Bund sein Geld richtig und sparsam ausgibt.',
+'Schwarze Null':'Ein Haushalt, der ohne neue Schulden auskommt.',
+'Spannungsfall':'Eine Vorstufe zum Verteidigungsfall. Der Bundestag muss ihn mit Zweidrittelmehrheit feststellen.',
+'Musterung':'Ärztliche Untersuchung, ob jemand für den Wehrdienst geeignet ist.',
+'Sozialistengesetz':'Von 1878 bis 1890 waren sozialdemokratische Vereine, Versammlungen und Schriften im Deutschen Reich verboten.',
+'Kulturkampf':'Der Machtkampf zwischen Bismarcks Staat und der katholischen Kirche, vor allem in den 1870er-Jahren.'
 };

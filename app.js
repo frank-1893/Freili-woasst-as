@@ -28,7 +28,7 @@ function gewertet(k, ok) { const st = ok ? Math.min((S.fragen[k]?.s ?? 0) + 1, 4
 // Oben steht jedes Mal ein anderer Happen: zufällig aus den ungelesenen, ohne Wiederholung, bis alle einmal dran waren.
 // Folgen einer Serie und die Überblicke zum Essen bleiben in ihrer Reihenfolge.
 const GEZEIGT = 'freili-gezeigt';
-const dran = i => { const h = H[i]; return h.serie ? !HAPPEN.some(x => x.serie?.[0] === h.serie[0] && x.serie[1] < h.serie[1] && !S.done[x.id]) : !h.bereich || !!S.done.satt; };
+const dran = i => { const h = H[i]; return h.serie ? !HAPPEN.some(x => x.serie?.[0] === h.serie[0] && x.serie[1] < h.serie[1] && !S.done[x.id]) : h.thema !== 'essen' || !h.bereich || !!S.done.satt; };
 function wahl() {
   let g = []; try { g = JSON.parse(localStorage.getItem(GEZEIGT)) || []; } catch {} if (!Array.isArray(g)) g = [];
   const offen = REIHE.filter(i => !S.done[i] && dran(i)), topf = offen.length ? offen : REIHE, letzter = g[g.length - 1];
@@ -86,9 +86,9 @@ function heute() {
 // Themen: Jede Kachel behält ihren Platz, die Liste öffnet sich unter ihrer Reihe. Es ist immer nur ein Thema offen.
 let OFFEN = null, HIER = null;
 const name = t => KURZ[t] || THEMEN[t][0];
-const kachel = t => { const l = HAPPEN.filter(h => h.thema === t), n = l.filter(h => S.done[h.id]).length; return `<h3 class="th"><button style="${fv(t)}" data-t="${t}" aria-expanded="${OFFEN === t}" aria-controls="fach-${t}">${ZEICHEN[t]}<b>${name(t)}</b><span>${n} von ${l.length}</span><i style="--w:${n / l.length * 100}%"></i></button></h3>`; };
+const kachel = t => { const l = HAPPEN.filter(h => h.thema === t), n = l.filter(h => S.done[h.id]).length; return `<h3 class="th${t === 'aktuell' ? ' breit' : ''}"><button style="${fv(t)}" data-t="${t}" aria-expanded="${OFFEN === t}" aria-controls="fach-${t}">${ZEICHEN[t]}<b>${name(t)}</b><span>${n} von ${l.length}</span><i style="--w:${n / l.length * 100}%"></i></button></h3>`; };
 const fach = t => { const l = HAPPEN.filter(h => h.thema === t); return `<div class="fach" id="fach-${t}" style="${fv(t)}" ${OFFEN === t ? '' : 'hidden'}>${(BEREICHE[t] ? BEREICHE[t].map((n, i) => [n, l.filter(h => h.bereich === i)]) : [['', l]]).filter(x => x[1].length).map(([n, hs]) => `${n ? `<h4 class="ber">${n}</h4>` : ''}<ul class="hl">${hs.map(h => `<li><button data-happen="${h.id}"><span><b>${h.titel}</b><small>${h.serie ? `${h.serie[0]}, Folge ${h.serie[1]}` : h.kurz}</small></span><span class="ok">${S.done[h.id] ? 'geschafft' : ''}</span></button></li>`).join('')}</ul>`).join('')}<button class="zuklappen" data-t="${t}">${name(t)} schließen</button></div>`; };
-const themen = () => { const a = Object.keys(THEMEN), o = []; for (let i = 0; i < a.length; i += 2) { const p = a.slice(i, i + 2); o.push(...p.map(kachel), ...p.map(fach)); } return o.join(''); };
+const themen = () => { const [neu, ...a] = Object.keys(THEMEN), o = [kachel(neu), fach(neu)]; for (let i = 0; i < a.length; i += 2) { const p = a.slice(i, i + 2); o.push(...p.map(kachel), ...p.map(fach)); } return o.join(''); };
 function klappen(t) {
   const k = app.querySelector(`.th [data-t="${t}"]`), vorher = k.getBoundingClientRect().top; OFFEN = OFFEN === t ? null : t;
   app.querySelectorAll('.th button').forEach(b => { const an = b.dataset.t === OFFEN; b.setAttribute('aria-expanded', an); document.getElementById('fach-' + b.dataset.t).hidden = !an; });
@@ -102,7 +102,7 @@ const fragenVon = h => h.fragen.map((f, i) => ({ f, k: `${h.id}:${i}` }));
 function happen() {
   const h = H[V.id], N = h.seiten.length, F = fragenVon(h), alle = N + F.length + 1, i = V.i; farben(h.thema, h.ernst);
   let innen, rechts = 'Weiter', aus = false, solo = false, mehr = false;
-  if (i < N) { const s = h.seiten[i], ohne = !s.g || s.g[0] === 'foto' && !bildOk(s.g[1]), gr = !ohne ? graf(s.g) : i === 0 && !s.w || s.g && h.kunst ? `<figure class="graf">${motiv(h)}${motivNw(h)}</figure>` : ''; innen = `${s.vorab ? '<p class="vorab">Kurz zur Einordnung</p>' : ''}<h2 tabindex="-1">${s.t}</h2>${[s.p || []].flat().map(p => `<p>${text(p)}</p>`).join('')}${gr}${s.w ? `<p class="satz">${text(s.w)}</p>` : ''}`; solo = !gr && !s.w; mehr = !!s.w; }
+  if (i < N) { const s = h.seiten[i], ohne = !s.g || s.g[0] === 'foto' && !bildOk(s.g[1]), gr = !ohne ? graf(s.g) : i === 0 && !s.w || s.g && h.kunst ? `<figure class="graf">${motiv(h)}${motivNw(h)}</figure>` : ''; innen = `${s.vorab ? `<p class="vorab">Kurz zur Einordnung${h.thema === 'aktuell' ? `<br><span>${h.stand}</span>` : ''}</p>` : ''}<h2 tabindex="-1">${s.t}</h2>${[s.p || []].flat().map(p => `<p>${text(p)}</p>`).join('')}${gr}${s.w ? `<p class="satz">${text(s.w)}</p>` : ''}`; solo = !gr && !s.w; mehr = !!s.w; }
   else if (i < alle - 1) { const x = F[i - N]; V.st ??= {}; const st = V.st[i] ??= { o: mischen(x.f), wahl: null }; innen = frageHtml(x.f, st, `${h.ernst ? '' : 'Woaßt as? '}Frage ${i - N + 1} von ${F.length}`, h.ernst); aus = st.wahl == null; }
   else { if (!S.done[h.id]) { S.done[h.id] = Date.now(); sichern(); } rechts = 'Fertig';
     innen = `<h2 tabindex="-1">Das nimmst du mit</h2>${F.every((_, j) => { const s = V.st?.[N + j]; return s?.wahl != null && s.o[s.wahl][1]; }) ? `<p>${h.ernst ? '' : '<b>Freili woaßt as!</b> '}Alle ${F.length} Fragen richtig.</p>` : ''}<ul class="merk">${h.merk.map(m => `<li>${m}</li>`).join('')}</ul>${h.lock ? `<button class="lock" data-lesen="${h.id}"><b>${h.ernst ? 'Mehr darüber lesen' : 'Die Geschichten dahinter'}</b><span>${h.lock}</span><em>Lesen, ${minuten(h)} Min.</em></button>` : ''}<div class="auch"><h3>Hängt zusammen mit</h3>${h.netz.map(([n, w]) => `<button data-happen="${n}"><b>${H[n].titel}</b><span>${w}</span></button>`).join('')}</div>`; }
