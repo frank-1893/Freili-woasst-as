@@ -230,5 +230,19 @@ const LEXIKON = {
 'Hintergrundstrahlung':'Schwache Mikrowellen aus allen Richtungen des Himmels, ein Nachleuchten aus der Zeit rund 380.000 Jahre nach dem Urknall.',
 'Exoplanet':'Ein Planet außerhalb unseres Sonnensystems, der meist um einen anderen Stern kreist.',
 'Fermi-Paradoxon':'Der Widerspruch zwischen der riesigen Zahl möglicher Welten und dem Fehlen jeder Spur von anderen Zivilisationen.',
-'Zwergplanet':'Ein runder Himmelskörper, der um die Sonne kreist, seine Bahn aber nicht von anderen Brocken freigeräumt hat. Beispiel: Pluto.'
+'Zwergplanet':'Ein runder Himmelskörper, der um die Sonne kreist, seine Bahn aber nicht von anderen Brocken freigeräumt hat. Beispiel: Pluto.',
+'Sonderwirtschaftszonen':'Abgegrenzte Gebiete, in denen andere Regeln gelten als im übrigen Land. China lockte damit ab 1980 ausländische Firmen an, etwa mit niedrigen Steuern.',
+'ethnische Säuberung':'Beschönigender Ausdruck für Verbrechen: Eine Volksgruppe wird durch Gewalt, Drohung und Mord aus einem Gebiet vertrieben.',
+'Blauhelme':'Soldaten verschiedener Länder im Auftrag der UNO. Sie sollen meist einen Waffenstillstand überwachen und dürfen oft nur zur Selbstverteidigung schießen.',
+'Homelands':'Zehn Gebiete, in die Südafrikas Regierung die schwarze Bevölkerung abschieben wollte. Vier davon erklärte sie zu eigenen Staaten, die kein anderes Land anerkannte.',
+'Fahrgassen':'Feste Spuren im Getreide oder Raps, die schon beim Säen frei bleiben. Darauf fährt der Traktor das ganze Jahr zum Düngen und Spritzen.',
+'Gluten':'Klebereiweiß in Weizen, Dinkel, Roggen und Gerste. Es macht Teig elastisch. Menschen mit Zöliakie vertragen es nicht.',
+'Rispe':'Verzweigter Blütenstand, bei dem die Körner einzeln an dünnen Ästchen sitzen. Bei der Ähre sitzen sie dagegen dicht am Halm.',
+'Beta-Glucan':'Löslicher Ballaststoff, der vor allem in Hafer und Gerste steckt. Er quillt im Darm und hilft, den Cholesterinspiegel zu senken.',
+'Rapsschrot':'Was nach dem Auspressen des Öls vom Rapskorn übrig bleibt. Es enthält viel Eiweiß und wird an Tiere verfüttert.',
+'Erucasäure':'Bittere Fettsäure in altem Raps und Senf. In größeren Mengen kann sie das Herz schädigen. In der EU gelten dafür Grenzwerte.',
+'Silage':'Durch Milchsäure haltbar gemachtes Futter aus Mais oder Gras. Es wird festgewalzt und luftdicht abgedeckt.',
+'Fotosynthese':'Pflanzen bauen mit Sonnenlicht aus Wasser und CO₂ Zucker auf. Dabei wird Sauerstoff frei.',
+'Solanin':'Natürliches Gift in Kartoffeln und unreifen Tomaten. Es entsteht bei Licht und wird beim Kochen kaum zerstört.',
+'Fruchtfolge':'Die geplante Reihenfolge, in der verschiedene Pflanzen Jahr für Jahr auf demselben Feld wachsen.'
 };
