@@ -244,5 +244,14 @@ const LEXIKON = {
 'Silage':'Durch Milchsäure haltbar gemachtes Futter aus Mais oder Gras. Es wird festgewalzt und luftdicht abgedeckt.',
 'Fotosynthese':'Pflanzen bauen mit Sonnenlicht aus Wasser und CO₂ Zucker auf. Dabei wird Sauerstoff frei.',
 'Solanin':'Natürliches Gift in Kartoffeln und unreifen Tomaten. Es entsteht bei Licht und wird beim Kochen kaum zerstört.',
-'Fruchtfolge':'Die geplante Reihenfolge, in der verschiedene Pflanzen Jahr für Jahr auf demselben Feld wachsen.'
+'Fruchtfolge':'Die geplante Reihenfolge, in der verschiedene Pflanzen Jahr für Jahr auf demselben Feld wachsen.',
+'Dauergrünland':'Wiesen und Weiden, die seit mindestens fünf Jahren nicht umgepflügt wurden. Sie speichern viel Kohlenstoff im Boden.',
+'Zellulose':'Der Baustoff, aus dem Pflanzen ihre Zellwände machen. Wir können sie nicht verdauen, sie ist für uns ein Ballaststoff.',
+'Veredeln':'Ein Zweig einer gewünschten Sorte wird auf die Wurzel eines anderen Baumes gesetzt und wächst dort an.',
+'Nachhaltigkeit':'Nur so viel verbrauchen, wie wieder nachwächst. Der Gedanke stammt aus der Forstwirtschaft des 18. Jahrhunderts.',
+'Borkenkäfer':'Kleine Käfer, deren Larven unter der Rinde fressen. An Fichten richtet vor allem der Buchdrucker große Schäden an.',
+'Zulage':'Geld vom Staat, das direkt in deinen Vertrag fließt. Du bekommst es nicht auf dein Girokonto.',
+'ETF':'Ein Fonds, der einen Index wie den Weltaktienindex einfach nachbaut. Deshalb ist er billig und streut das Geld auf viele Firmen.',
+'Effektivkosten':'Zeigen in einer Zahl, wie viel Rendite alle Kosten zusammen pro Jahr auffressen. Gut zum Vergleichen.',
+'Frühstartrente':'Der Staat zahlt Kindern ab Jahrgang 2020 zwischen 6 und 18 Jahren monatlich zehn Euro in ein eigenes Altersvorsorgedepot.'
 };
